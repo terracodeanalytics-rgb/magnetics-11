@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block page_id %}step5{% endblock %}
+{% block content %}
+<div class="main-header">
+  <div>
+    <div class="screen-eyebrow">Step 5 of 7</div>
+    <h1 class="screen-title">Survey <span>Visualisations</span></h1>
+  </div>
+  <div class="main-actions">
+    <a href="/step/4" class="btn btn-ghost">← Analysis Config</a>
+    <a href="/step/6" class="btn btn-primary">AURORA Insights →</a>
+  </div>
+</div>
+
+<!-- View toggle strip -->
+<div class="vis-strip">
+  <span class="vis-label">Layer</span>
+  <button class="vis-btn active" data-view="heatmap"><span class="vis-dot"></span> TMI Predicted</button>
+  <button class="vis-btn" data-view="contour"><span class="vis-dot"></span> Contour</button>
+  <button class="vis-btn" data-view="rtp"><span class="vis-dot"></span> Reduction to Pole</button>
+  <button class="vis-btn" data-view="analytic"><span class="vis-dot"></span> Analytic Signal</button>
+  <button class="vis-btn" data-view="uncertainty"><span class="vis-dot"></span> Uncertainty</button>
+</div>
+
+<div class="main-content" style="display:flex;flex-direction:column;gap:16px">
+
+  <!-- Run engine control -->
+  <div class="main-card" id="runCard">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div style="flex:1">
+        <h3 style="margin-bottom:2px">GAIA Processing Engine</h3>
+        <p class="helper" style="margin:0" id="runStage">Ready — configure analysis parameters in Step 4 before running.</p>
+      </div>
+      <button class="btn btn-primary" id="runBtn" style="padding:10px 24px;font-size:13px">▶ Start Analysis</button>
+    </div>
+    <div class="progress-wrap" style="margin-top:14px">
+      <div id="runProgress" class="progress-bar"></div>
+    </div>
+    <p id="runStatus" class="status"></p>
+  </div>
+
+  <!-- Map output -->
+  <div class="main-card" style="padding:0;overflow:hidden;position:relative">
+    <div style="position:relative;min-height:240px;background:var(--bg0);display:flex;align-items:center;justify-content:center;padding:20px">
+      <div class="active-layer" id="activeLayerBadge" style="display:none">
+        <div class="active-layer-label">Active Layer</div>
+        <div class="active-layer-value" id="activeLayerName">TMI Predicted</div>
+      </div>
+      <img id="heatmapImage" alt="GAIA magnetic surface output" style="max-width:100%;max-height:520px;border-radius:var(--r-sm);display:none" />
+      <div id="mapPlaceholder" style="text-align:center;padding:60px 0">
+        <div style="font-size:48px;opacity:.2;margin-bottom:16px">🗺</div>
+        <p class="helper" style="margin:0;font-size:13px">Run analysis to generate magnetic surface maps</p>
+        <p class="helper" style="margin:6px 0 0;font-size:11px">Outputs: TMI heatmap · Contour · RTP · Analytic Signal · Uncertainty index</p>
+      </div>
+    </div>
+
+    <!-- Colour bar -->
+    <div class="colorbar" id="colorbar" style="display:none">
+      <span class="cb-label" id="cbMin">—</span>
+      <div style="flex:1;height:8px;border-radius:4px;background:linear-gradient(to right,#1a237e,#1565c0,#0288d1,#00897b,#43a047,#cddc39,#fdd835,#ff8f00,#e53935)"></div>
+      <span class="cb-label" id="cbMax">—</span>
+      <span class="cb-label" style="margin-left:8px">nT</span>
+    </div>
+  </div>
+
+  <!-- Inline stats panel -->
+  <div id="statsPanel" class="stats-panel" style="display:none"></div>
+
+</div>
+{% endblock %}

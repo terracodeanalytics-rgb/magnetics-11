@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block page_id %}step4{% endblock %}
+{% block content %}
+<div class="main-header">
+  <div>
+    <div class="screen-eyebrow">Step 4 of 7</div>
+    <h1 class="screen-title">Analysis <span>Configuration</span></h1>
+  </div>
+  <div class="main-actions">
+    <a href="/step/3" class="btn btn-ghost">← Corrections</a>
+    <button class="btn btn-ghost" id="saveAnalysisBtn">Save Config</button>
+    <a href="/step/5" class="btn btn-primary">Run Visualisations →</a>
+  </div>
+</div>
+
+<div class="main-content">
+
+  <!-- Prediction method -->
+  <div class="main-card">
+    <div class="card-accent-header">
+      <h2>Prediction Engine</h2>
+      <p class="helper" style="margin:4px 0 0">Select the spatial interpolation and ML engine used to build the magnetic surface grid.</p>
+    </div>
+
+    <div class="method-cards" style="margin-top:18px" id="methodCards">
+      <div class="method-card selected" data-method="hybrid">
+        <div class="method-card-badge">Recommended</div>
+        <div class="method-card-check">✓</div>
+        <div class="method-card-title">Hybrid</div>
+        <div class="method-card-desc">Blends Kriging interpolation with Random Forest ML for the best balance of accuracy, spatial coverage, and uncertainty estimation.</div>
+      </div>
+      <div class="method-card" data-method="kriging">
+        <div class="method-card-badge" style="background:var(--acc2-dim);color:var(--acc2)">Classical</div>
+        <div class="method-card-check"></div>
+        <div class="method-card-title">Kriging</div>
+        <div class="method-card-desc">Cubic geostatistical interpolation. Best for dense, regularly-sampled traverse data with predictable spatial correlation.</div>
+      </div>
+      <div class="method-card" data-method="ml">
+        <div class="method-card-badge" style="background:rgba(167,139,250,.12);color:var(--pur)">Machine Learning</div>
+        <div class="method-card-check"></div>
+        <div class="method-card-title">ML Only</div>
+        <div class="method-card-desc">Pure Random Forest prediction. Excels at complex, non-linear spatial patterns in sparse drone or irregular ground surveys.</div>
+      </div>
+    </div>
+    <input type="hidden" id="method" value="hybrid" />
+
+    <div style="margin-top:20px;max-width:280px">
+      <label for="analysisSpacing">Output Spacing Override <span style="font-size:9px;color:var(--tx2);text-transform:none;letter-spacing:0">(optional)</span></label>
+      <input id="analysisSpacing" type="number" min="0.000001" step="any" placeholder="Leave blank to inherit from Step 2" />
+    </div>
+  </div>
+
+  <!-- Processing add-ons -->
+  <div class="main-card">
+    <div class="card-accent-header">
+      <h2>Processing Add-ons</h2>
+      <p class="helper" style="margin:4px 0 0">Enable optional transforms computed alongside the core surface prediction.</p>
+    </div>
+
+    <div class="addon-cards" style="margin-top:18px">
+      <label class="addon-card" id="addonBlend" for="blend">
+        <input type="checkbox" id="blend" />
+        <div class="addon-icon">🌍</div>
+        <div class="addon-text">
+          <div class="addon-title">Blend with EMAG2</div>
+          <div class="addon-desc">Augment sparse data with the EMAG2 global magnetic reference model to fill large coverage gaps.</div>
+        </div>
+        <div class="addon-toggle"></div>
+      </label>
+
+      <label class="addon-card" id="addonRtp" for="rtp">
+        <input type="checkbox" id="rtp" />
+        <div class="addon-icon">🧭</div>
+        <div class="addon-text">
+          <div class="addon-title">Reduction to Pole (RTP)</div>
+          <div class="addon-desc">Corrects for magnetic inclination so anomalies appear directly above their causative sources — essential for geological interpretation.</div>
+        </div>
+        <div class="addon-toggle"></div>
+      </label>
+
+      <label class="addon-card" id="addonAnalytic" for="analytic">
+        <input type="checkbox" id="analytic" />
+        <div class="addon-icon">📐</div>
+        <div class="addon-text">
+          <div class="addon-title">Analytic Signal</div>
+          <div class="addon-desc">Computes the amplitude envelope of the magnetic gradient. Highlights body edges, fault contacts, and geological boundaries.</div>
+        </div>
+        <div class="addon-toggle"></div>
+      </label>
+    </div>
+  </div>
+
+  <p id="step4Status" class="status"></p>
+</div>
+{% endblock %}

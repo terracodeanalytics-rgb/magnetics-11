@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }} — {{ page_title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="/static/favicon.png" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body data-page="{% block page_id %}base{% endblock %}">
+  <div class="shell">
+
+    <!-- ═══ TOPBAR ═══ -->
+    <header class="topbar">
+      <a class="topbar-brand" href="/dashboard">
+        <img src="/static/logo-dark.png" alt="Terracode Analytics" class="logo" />
+        <div>
+          <div class="brand-title">GAIA</div>
+          <div class="brand-sub">Terracode Analytics</div>
+        </div>
+      </a>
+
+      <div class="topbar-project">
+        <span class="topbar-label">Project</span>
+        <span class="topbar-sep">/</span>
+        <span id="topProjectName" class="topbar-value">—</span>
+      </div>
+
+      <div class="topbar-right">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span id="themeLabel">Light mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ═══ SIDEBAR ═══ -->
+    <aside class="sidebar">
+      <div class="sidebar-label">Workflow</div>
+
+      <a href="/dashboard" class="step-item nav-item" data-nav="dashboard">
+        <span class="step-num" style="font-size:12px">⊞</span>
+        <div class="step-info">
+          <div class="step-title">Dashboard</div>
+          <div class="step-sub">Projects overview</div>
+        </div>
+      </a>
+
+      <a href="/step/1" class="step-item nav-item" data-nav="step1" id="nav-step1">
+        <span class="step-num">1</span>
+        <div class="step-info">
+          <div class="step-title">Project Setup</div>
+          <div class="step-sub" id="sub-step1">Name and configure</div>
+        </div>
+        <span class="step-badge badge-next" id="badge-step1">Next</span>
+      </a>
+
+      <a href="/step/2" class="step-item nav-item" data-nav="step2" id="nav-step2">
+        <span class="step-num">2</span>
+        <div class="step-info">
+          <div class="step-title">Data Upload</div>
+          <div class="step-sub" id="sub-step2">CSV &amp; column mapping</div>
+        </div>
+        <span class="step-badge badge-next" id="badge-step2">Next</span>
+      </a>
+
+      <a href="/step/3" class="step-item nav-item" data-nav="step3" id="nav-step3">
+        <span class="step-num">3</span>
+        <div class="step-info">
+          <div class="step-title">Corrections</div>
+          <div class="step-sub" id="sub-step3">Diurnal · IGRF · Spike</div>
+        </div>
+        <span class="step-badge badge-next" id="badge-step3">Next</span>
+      </a>
+
+      <a href="/step/4" class="step-item nav-item" data-nav="step4" id="nav-step4">
+        <span class="step-num">4</span>
+        <div class="step-info">
+          <div class="step-title">Analysis Config</div>
+          <div class="step-sub" id="sub-step4">Method &amp; add-ons</div>
+        </div>
+        <span class="step-badge badge-next" id="badge-step4">Next</span>
+      </a>
+
+      <a href="/step/5" class="step-item nav-item" data-nav="step5" id="nav-step5">
+        <span class="step-num">5</span>
+        <div class="step-info">
+          <div class="step-title">Visualisations</div>
+          <div class="step-sub" id="sub-step5">Heatmap · Contour · RTP</div>
+        </div>
+        <span class="step-badge badge-next" id="badge-step5">Next</span>
+      </a>
+
+      <a href="/step/6" class="step-item nav-item" data-nav="step6" id="nav-step6">
+        <span class="step-num">6</span>
+        <div class="step-info">
+          <div class="step-title">AURORA Insights</div>
+          <div class="step-sub" id="sub-step6">Report &amp; slide generation</div>
+        </div>
+        <span class="step-badge badge-next" id="badge-step6">Next</span>
+      </a>
+
+      <a href="/step/7" class="step-item nav-item" data-nav="step7" id="nav-step7">
+        <span class="step-num">7</span>
+        <div class="step-info">
+          <div class="step-title">Export</div>
+          <div class="step-sub" id="sub-step7">CSV · PDF · KML · PPTX</div>
+        </div>
+        <span class="step-badge badge-next" id="badge-step7">Next</span>
+      </a>
+
+      <div class="sidebar-bottom">
+        <div class="ai-sidebar-btn" id="assistantToggle">
+          <div class="ai-dot"></div>
+          <div>
+            <div class="ai-label">AURORA</div>
+            <div class="ai-sublabel">Geophysics AI · Active</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══ MAIN STAGE ═══ -->
+    <main class="main-stage">
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- ═══ AURORA AI ASSISTANT PANEL ═══ -->
+    <aside id="assistantPanel" class="assistant-panel">
+      <div class="assistant-header">
+        <div class="ai-dot"></div>
+        <h3>AURORA</h3>
+        <span class="assistant-sub">Geophysics AI</span>
+      </div>
+
+      <div class="ai-messages" id="aiMessages">
+        <div class="msg assistant">
+          <div class="msg-role">AURORA</div>
+          <div class="msg-body">Welcome to GAIA Magnetics. I specialise in aeromagnetic data interpretation, corrections workflow, anomaly analysis, and geophysical report generation. Ask me anything about your survey.</div>
+        </div>
+      </div>
+
+      <div class="suggestions" id="aiSuggestions">
+        <div class="sugg-label">Suggested</div>
+        <div class="sugg-chip" data-prompt="Explain the available correction methods">Explain correction methods<span class="arrow">→</span></div>
+        <div class="sugg-chip" data-prompt="What prediction method should I use for sparse drone data?">Best method for drone data<span class="arrow">→</span></div>
+        <div class="sugg-chip" data-prompt="Draft executive summary">Draft executive summary<span class="arrow">→</span></div>
+      </div>
+
+      <div class="ai-input-area">
+        <input type="text" class="ai-input" id="assistantInput" placeholder="Ask about your survey..." />
+        <button class="send-btn" id="assistantAsk" type="button">↑</button>
+      </div>
+    </aside>
+
+    <!-- ═══ MOBILE TOGGLE ═══ -->
+    <div class="mobile-assistant">
+      <button class="btn btn-primary" id="mobileAssistantToggle" type="button">AURORA</button>
+    </div>
+
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

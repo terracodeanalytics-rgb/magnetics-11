@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block page_id %}step1{% endblock %}
+{% block content %}
+<div class="main-header">
+  <div>
+    <div class="screen-eyebrow">Step 1 of 7</div>
+    <h1 class="screen-title">Project <span>Setup</span></h1>
+  </div>
+  <div class="main-actions">
+    <a href="/dashboard" class="btn btn-ghost">← Dashboard</a>
+    <button class="btn btn-primary" id="saveSetupBtn">Save &amp; Continue →</button>
+  </div>
+</div>
+
+<div class="main-content">
+
+  <div class="main-card">
+    <div class="card-accent-header">
+      <h2>Configure Project Identity</h2>
+      <p class="helper" style="margin:4px 0 0">Establish the survey name and classification. This metadata flows through to all reports and exports.</p>
+    </div>
+
+    <label for="projectName">Project Name</label>
+    <input id="projectName" type="text" placeholder="e.g. Niger Delta Block A — UAV Magnetics 2026" />
+
+    <label for="projectDescription">Description <span style="font-size:9px;color:var(--tx2);text-transform:none;letter-spacing:0">(optional)</span></label>
+    <textarea id="projectDescription" placeholder="Brief scope, geographic region, client reference, or objectives…"></textarea>
+
+    <div class="mapping-grid" style="margin-top:20px">
+      <div>
+        <label for="surveyType">Survey Platform</label>
+        <select id="surveyType">
+          <option value="drone">UAV / Drone</option>
+          <option value="ground">Ground traverse</option>
+          <option value="airborne">Fixed-wing airborne</option>
+        </select>
+      </div>
+      <div>
+        <label for="dataKind">Data State</label>
+        <select id="dataKind">
+          <option value="raw">Raw acquisition data</option>
+          <option value="pre_corrected">Pre-corrected data</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guidance card -->
+  <div class="main-card" style="background:var(--bg2)">
+    <h3 style="margin-bottom:10px">What happens next?</h3>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--acc);background:var(--acc-dim);padding:3px 8px;border-radius:4px;flex-shrink:0">Step 2</span>
+        <span style="font-size:12px;color:var(--tx1)">Upload your survey CSV and map columns (X, Y, magnetic value, line identifier).</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--acc2);background:var(--acc2-dim);padding:3px 8px;border-radius:4px;flex-shrink:0">Step 3</span>
+        <span style="font-size:12px;color:var(--tx1)">Walk through each correction (diurnal drift, IGRF removal, spike suppression, heading, lag) one by one.</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--pur);background:rgba(167,139,250,.12);padding:3px 8px;border-radius:4px;flex-shrink:0">Steps 4–7</span>
+        <span style="font-size:12px;color:var(--tx1)">Choose analysis method, run the GAIA engine, explore visualisations, generate reports with AURORA AI, and export deliverables.</span>
+      </div>
+    </div>
+  </div>
+
+  <p id="step1Status" class="status"></p>
+</div>
+{% endblock %}

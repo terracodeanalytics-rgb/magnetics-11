@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block page_id %}step6{% endblock %}
+{% block content %}
+<div class="main-header">
+  <div>
+    <div class="screen-eyebrow">Step 6 of 7</div>
+    <h1 class="screen-title">AURORA <span>Insights</span></h1>
+  </div>
+  <div class="main-actions">
+    <a href="/step/5" class="btn btn-ghost">← Visualisations</a>
+    <a href="/step/7" class="btn btn-primary">Export Deliverables →</a>
+  </div>
+</div>
+
+<div class="main-content">
+
+  <!-- ══ PLANNING SECTION ══ -->
+  <div class="planning-section">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--acc2);text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px">Required before export</div>
+        <div class="planning-section-title">Planning Brief</div>
+        <p class="helper" style="margin:4px 0 0;max-width:500px">Review vital run statistics below, document your reporting intent, then approve this brief to unlock PDF and PPTX export.</p>
+      </div>
+      <div id="planApprovalBadge" style="flex-shrink:0"></div>
+    </div>
+
+    <!-- Vital stats grid — populated by JS -->
+    <div class="planning-vitals" id="planVitalInfo">
+      <div class="vital-item skeleton" style="height:58px"></div>
+      <div class="vital-item skeleton" style="height:58px"></div>
+      <div class="vital-item skeleton" style="height:58px"></div>
+      <div class="vital-item skeleton" style="height:58px"></div>
+      <div class="vital-item skeleton" style="height:58px"></div>
+      <div class="vital-item skeleton" style="height:58px"></div>
+    </div>
+
+    <label for="reportObjective" style="margin-top:18px">Report Objective</label>
+    <textarea id="reportObjective" placeholder="Describe the decision this report must support (e.g. drill-target prioritisation, mineral concession acquisition, infrastructure routing avoidance)…" style="min-height:80px"></textarea>
+
+    <label for="reportKeyFindings" style="margin-top:12px">Priority Findings</label>
+    <textarea id="reportKeyFindings" placeholder="List the top anomaly zones, confidence levels, and recommended follow-up actions…" style="min-height:80px"></textarea>
+
+    <label for="reportRisks" style="margin-top:12px">Risks &amp; Caveats</label>
+    <textarea id="reportRisks" placeholder="Document uncertainty notes, data coverage gaps, sensor limitations, or assumptions to disclose…" style="min-height:70px"></textarea>
+
+    <div class="row" style="margin-top:16px">
+      <button class="btn btn-ghost" id="savePlanBtn">Save Draft</button>
+      <button class="btn btn-primary" id="approvePlanBtn">Approve &amp; Unlock Export</button>
+    </div>
+
+    <!-- Gate status -->
+    <div id="exportPlanningGate" class="planning-gate locked" style="margin-top:16px">
+      <div class="planning-gate-icon">🔒</div>
+      <div class="planning-gate-body">
+        <div class="planning-gate-title">Export Locked</div>
+        <div class="planning-gate-desc">Complete and approve this planning brief to unlock PDF and PPTX generation in Step 7. CSV, PNG, GeoJSON, KML, and XYZ are always available.</div>
+      </div>
+    </div>
+
+    <p id="planStatus" class="status"></p>
+  </div>
+
+  <!-- ══ REPORT GENERATION ══ -->
+  <div class="main-card">
+    <div class="card-accent-header">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="ai-dot"></div>
+        <h2 style="margin:0">AURORA Report Generation</h2>
+      </div>
+      <p class="helper" style="margin:4px 0 0">Generates a structured geophysical report from your processed results. Tone and depth adapt to the selected audience.</p>
+    </div>
+
+    <div style="max-width:480px;margin-top:16px">
+      <label for="audience">Report Audience</label>
+      <select id="audience">
+        <option value="technical">Technical — full detail, corrections breakdown, uncertainty analysis</option>
+        <option value="executive">Executive — high-level summary, key findings, recommendations</option>
+        <option value="client-ready">Client-ready — balanced, professional, interpretation-focused</option>
+      </select>
+    </div>
+
+    <div class="row" style="margin-top:16px">
+      <button class="btn btn-primary" id="reportBtn">Generate Report</button>
+      <button class="btn btn-secondary" id="pptxBtn">Generate Slide Plan</button>
+    </div>
+    <p id="aiStatus" class="status"></p>
+  </div>
+
+  <!-- Report output -->
+  <div class="main-card" id="reportOutputCard" style="display:none">
+    <h3 style="margin-bottom:12px">Generated Report</h3>
+    <textarea id="reportText" placeholder="Your AI-generated report will appear here…" style="min-height:280px;font-size:12.5px"></textarea>
+  </div>
+
+</div>
+{% endblock %}
